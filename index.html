@@ -63,6 +63,33 @@
       border-bottom: 1px solid var(--divider);
     }
 
+    .book-cover-ebook {
+      box-shadow:
+        0 0 0 2.5px var(--blue),
+        0 10px 26px -10px rgba(0, 113, 227, 0.35),
+        0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+    .ebook-badge {
+      position: absolute;
+      left: 7px;
+      bottom: 7px;
+      z-index: 30;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: var(--blue);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 113, 227, 0.4);
+      pointer-events: none;
+    }
+    .ebook-box {
+      border: 1.5px solid var(--blue);
+      background: var(--blue-soft);
+      border-radius: 20px;
+      padding: 14px;
+    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -253,7 +280,7 @@
         <div class="flex items-center gap-2">
           <button onclick="showHyreadOnly()" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-opacity hover:opacity-85"
             style="background: var(--blue-soft); color: var(--blue);">
-            可直接試閱 <span class="opacity-75 tabular-nums">61</span>
+            可電子試閱 <span class="opacity-75 tabular-nums">69</span>
           </button>
           <button onclick="shuffleShelves()" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-opacity hover:opacity-80"
             style="background: var(--pill-bg); color: var(--text);">
@@ -369,25 +396,30 @@
             <span id="sheetTpmlLabel">臺北市立圖書館・實體書借閱</span>
             <span class="text-xs opacity-80">↗</span>
           </a>
-          <a id="sheetOtherEb" href="#" target="_blank" rel="noopener noreferrer"
-            class="hidden w-full py-3 px-4 rounded-full text-sm font-semibold flex items-center justify-center gap-1.5 transition-opacity hover:opacity-85"
-            style="background: var(--blue-soft); color: var(--blue);">
-            <span>臺北市立圖書館・電子書借閱</span>
-            <span class="text-xs">↗</span>
-          </a>
-
-          <div id="sheetHyreadVerifiedWrap" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <a id="sheetHyreadTrial" href="#" target="_blank" rel="noopener noreferrer"
-              class="py-3 px-4 rounded-full text-sm font-semibold flex items-center justify-center gap-1.5 transition-opacity hover:opacity-85"
-              style="background: var(--blue-soft); color: var(--blue);">
-              <span>HyRead 直接試閱</span>
+          <div id="sheetEbookBox" class="hidden ebook-box space-y-2.5">
+            <div class="flex items-center justify-between px-1">
+              <span class="text-xs font-bold" style="color: var(--blue);">電子書與試閱</span>
+              <span class="text-[11px] font-medium" style="color: var(--text-secondary);">已驗證館方連結</span>
+            </div>
+            <div id="sheetHyreadVerifiedWrap" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <a id="sheetHyreadTrial" href="#" target="_blank" rel="noopener noreferrer"
+                class="py-2.5 px-4 rounded-full text-sm font-semibold flex items-center justify-center gap-1.5 transition-opacity hover:opacity-90"
+                style="background: var(--blue); color: #fff;">
+                <span>HyRead 直接試閱</span>
+                <span class="text-xs opacity-85">↗</span>
+              </a>
+              <a id="sheetHyreadTpml" href="#" target="_blank" rel="noopener noreferrer"
+                class="py-2.5 px-4 rounded-full text-sm font-semibold flex items-center justify-center gap-1.5 transition-opacity hover:opacity-85"
+                style="background: var(--bg-elevated); color: var(--text);">
+                <span>HyRead 北市圖借閱</span>
+                <span class="text-xs opacity-70">↗</span>
+              </a>
+            </div>
+            <a id="sheetOtherEb" href="#" target="_blank" rel="noopener noreferrer"
+              class="hidden w-full py-2.5 px-4 rounded-full text-sm font-semibold flex items-center justify-center gap-1.5 transition-opacity hover:opacity-90"
+              style="background: var(--bg-elevated); color: var(--blue);">
+              <span>臺北市立圖書館・電子書借閱</span>
               <span class="text-xs">↗</span>
-            </a>
-            <a id="sheetHyreadTpml" href="#" target="_blank" rel="noopener noreferrer"
-              class="py-3 px-4 rounded-full text-sm font-semibold flex items-center justify-center gap-1.5 transition-opacity hover:opacity-85"
-              style="background: var(--pill-bg); color: var(--text);">
-              <span>HyRead 北市圖借閱</span>
-              <span class="text-xs opacity-70">↗</span>
             </a>
           </div>
         </div>
@@ -606,8 +638,9 @@
       return `
         <div class="book-tile group cursor-pointer ${extraClass}" onclick="openSheet('${safeId}')">
           <div class="relative">
-            <div class="book-cover w-full">
+            <div class="book-cover w-full ${(b.hyreadId || b.otherEb) ? 'book-cover-ebook' : ''}">
               ${coverInnerHtml(b)}
+              ${b.hyreadId ? '<span class="ebook-badge">可試閱</span>' : (b.otherEb ? '<span class="ebook-badge">電子書</span>' : '')}
             </div>
             <button onclick="event.stopPropagation(); toggleSave('${safeId}')" aria-label="收藏"
               class="absolute top-2 right-2 z-30 w-7 h-7 rounded-full flex items-center justify-center text-xs backdrop-blur-md transition-all ${saved ? 'opacity-100 scale-100' : 'opacity-0 group-hover:opacity-100 sm:opacity-0 max-sm:opacity-85'}"
@@ -617,10 +650,7 @@
           </div>
           <div class="mt-2.5 space-y-0.5 px-0.5">
             <h3 class="text-[13px] sm:text-sm font-medium leading-snug line-clamp-2">${escapeHtml(b.title)}</h3>
-            <p class="text-xs truncate flex items-center gap-1.5" style="color: var(--text-secondary);">
-              <span class="truncate">SR ${b.sr} · ${escapeHtml(b.pub)}</span>
-              ${b.hyreadId ? '<span class="shrink-0 inline-block w-1.5 h-1.5 rounded-full" style="background: var(--blue);" title="HyRead 可直接試閱"></span>' : ''}
-            </p>
+            <p class="text-xs truncate" style="color: var(--text-secondary);">SR ${b.sr} · ${escapeHtml(b.pub)}</p>
           </div>
         </div>
       `;
@@ -750,7 +780,7 @@
     function computeFiltered() {
       const q = state.search.toLowerCase();
       let list = BOOKS.filter(b => {
-        if (state.hyreadOnly && !b.hyreadId) return false;
+        if (state.hyreadOnly && !(b.hyreadId || b.otherEb)) return false;
         if (state.cat !== 'all' && !b.cats.includes(state.cat)) return false;
         if (state.grade && b.grade !== state.grade) return false;
         if (state.range !== 'all') {
@@ -782,7 +812,7 @@
       state.filtered = list;
 
       const headingParts = [];
-      if (state.hyreadOnly) headingParts.push('HyRead 可直接試閱');
+      if (state.hyreadOnly) headingParts.push('可電子試閱 / 電子書');
       if (state.cat !== 'all') headingParts.push(CAT_MAP[state.cat].label);
       if (state.grade) headingParts.push(GRADE_LABELS[state.grade]);
       if (state.range !== 'all') headingParts.push(`SR ${state.range}`);
@@ -895,6 +925,7 @@
       const otherEbEl = document.getElementById('sheetOtherEb');
       otherEbEl.classList.toggle('hidden', !b.otherEb);
       if (b.otherEb) otherEbEl.href = b.otherEb;
+      document.getElementById('sheetEbookBox').classList.toggle('hidden', !(b.hyreadId || b.otherEb));
       document.getElementById('sheetTpmlIsbn').href = tpmlIsbnUrl(b.isbn, b.title);
       const hasHyread = Boolean(b.hyreadId);
       document.getElementById('sheetHyreadVerifiedWrap').classList.toggle('hidden', !hasHyread);
