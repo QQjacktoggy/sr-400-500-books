@@ -2,54 +2,70 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SR 400–500 小小選書架｜封面預覽・分類選書</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SR 400–500 適性閱讀書架</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --background: #faf8f5;
-      --content: #f3efe9;
-      --card: #ffffff;
-      --card-border: #e7e1d8;
-      --border: #e2dbd0;
-      --foreground: #1e293b;
-      --muted-foreground: #64748b;
-      --placeholder: #94a3b8;
-      --primary: #ea580c;
-      --primary-foreground: #ffffff;
-      --accent: #ffedd5;
-      --link: #2563eb;
-      --success: #16a34a;
-      --error: #dc2626;
+      --bg: #ffffff;
+      --bg-subtle: #f5f5f7;
+      --bg-elevated: #ffffff;
+      --glass: rgba(255, 255, 255, 0.82);
+      --text: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --text-tertiary: #86868b;
+      --divider: rgba(0, 0, 0, 0.08);
+      --pill-bg: #f5f5f7;
+      --pill-active-bg: #1d1d1f;
+      --pill-active-text: #ffffff;
+      --blue: #0071e3;
+      --blue-hover: #0077ed;
+      --blue-soft: rgba(0, 113, 227, 0.1);
+      --red: #ff3b30;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --background: #0f172a;
-        --content: #1e293b;
-        --card: #162033;
-        --card-border: #2a3950;
-        --border: #2a3950;
-        --foreground: #f1f5f9;
-        --muted-foreground: #94a3b8;
-        --placeholder: #64748b;
-        --primary: #f97316;
-        --primary-foreground: #ffffff;
-        --accent: #431407;
-        --link: #60a5fa;
-        --success: #4ade80;
-        --error: #f87171;
+        --bg: #000000;
+        --bg-subtle: #1c1c1e;
+        --bg-elevated: #1c1c1e;
+        --glass: rgba(20, 20, 22, 0.82);
+        --text: #f5f5f7;
+        --text-secondary: #a1a1a6;
+        --text-tertiary: #6e6e73;
+        --divider: rgba(255, 255, 255, 0.12);
+        --pill-bg: #1c1c1e;
+        --pill-active-bg: #f5f5f7;
+        --pill-active-text: #000000;
+        --blue: #0a84ff;
+        --blue-hover: #409cff;
+        --blue-soft: rgba(10, 132, 255, 0.16);
+        --red: #ff453a;
       }
     }
+
+    * { -webkit-tap-highlight-color: transparent; }
+
     body {
-      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Noto Sans TC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
     }
-  </style>
-  <style>
+
+    .glass-nav {
+      background: var(--glass);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--divider);
+    }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
     .line-clamp-2 {
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -62,346 +78,330 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    /* Realistic storybook cover sheen & spine */
-    .book-3d {
+
+    /* Apple Books style frameless cover */
+    .book-cover {
       display: block;
-      aspect-ratio: 3 / 4;
       position: relative;
-      border-radius: 6px 14px 14px 6px;
+      aspect-ratio: 3 / 4;
+      border-radius: 4px 10px 10px 4px;
+      overflow: hidden;
+      background: var(--bg-subtle);
       box-shadow:
-        0 10px 24px -8px rgba(15, 23, 42, 0.35),
-        0 2px 6px rgba(15, 23, 42, 0.12),
-        inset 1px 0 0 rgba(255, 255, 255, 0.25);
+        0 10px 26px -10px rgba(0, 0, 0, 0.28),
+        0 2px 6px rgba(0, 0, 0, 0.08),
+        inset 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease;
     }
-    .book-3d::after {
+    .book-cover::after {
       content: "";
       position: absolute;
       inset: 0;
-      border-radius: inherit;
       pointer-events: none;
-      background: linear-gradient(90deg, rgba(0,0,0,0.22) 0%, rgba(255,255,255,0.18) 3%, rgba(0,0,0,0.06) 6%, transparent 14%);
+      z-index: 25;
+      border-radius: inherit;
+      background: linear-gradient(90deg, rgba(0,0,0,0.16) 0%, rgba(255,255,255,0.22) 2.5%, rgba(0,0,0,0.05) 5.5%, transparent 11%);
     }
-    .cover-pattern {
-      background-image:
-        radial-gradient(rgba(255,255,255,0.18) 1px, transparent 1px),
-        radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px);
-      background-size: 18px 18px;
-      background-position: 0 0, 9px 9px;
+    @media (hover: hover) {
+      .book-tile:hover .book-cover {
+        transform: translateY(-4px) scale(1.015);
+        box-shadow:
+          0 18px 36px -12px rgba(0, 0, 0, 0.34),
+          0 4px 10px rgba(0, 0, 0, 0.1);
+      }
     }
-    .swipe-card {
-      touch-action: pan-y;
-      user-select: none;
-      -webkit-user-select: none;
-      transition: transform 0.28s cubic-bezier(.22,1,.36,1), opacity 0.25s ease;
+    .book-tile:active .book-cover {
+      transform: scale(0.97);
     }
-    .swipe-card.dragging {
-      transition: none;
-      cursor: grabbing;
+
+    /* Smooth Apple horizontal shelf */
+    .shelf-scroll {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+      padding: 6px 20px 14px;
+    }
+    @media (min-width: 640px) {
+      .shelf-scroll {
+        gap: 22px;
+        padding: 8px 32px 16px;
+      }
+    }
+    .shelf-item {
+      flex: 0 0 136px;
+      scroll-snap-align: start;
+    }
+    @media (min-width: 640px) {
+      .shelf-item { flex: 0 0 156px; }
+    }
+    @media (min-width: 1024px) {
+      .shelf-item { flex: 0 0 166px; }
+    }
+
+    /* Modal sheet animation */
+    @keyframes sheetUp {
+      from { opacity: 0; transform: translateY(24px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .sheet-animate {
+      animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
-  <!-- Sticky Header -->
-  <header class="sticky top-0 z-30 bg-[var(--background)]/95 backdrop-blur-md border-b border-[var(--border)]">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 pt-3 pb-2.5 space-y-2.5">
-      <!-- Top Row -->
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-xl shrink-0 shadow-sm" style="background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff;">
-            📚
-          </div>
-          <div class="min-w-0">
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight truncate">SR 400–500 小小選書架</h1>
-            <p class="text-xs text-[var(--muted-foreground)] truncate">SmartReading 優選書單・<span id="totalCount">1,190</span> 本含封面預覽與分類</p>
-          </div>
-        </div>
+<body>
+  <!-- Sticky Frosted Apple Navigation -->
+  <header class="sticky top-0 z-30 glass-nav">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <!-- Top Bar -->
+      <div class="h-14 flex items-center justify-between gap-3">
+        <button onclick="goHome()" class="flex items-center gap-2 text-left focus:outline-none">
+          <span class="text-lg sm:text-xl font-bold tracking-tight">SR 400–500</span>
+          <span class="hidden sm:inline text-xs font-medium px-2 py-0.5 rounded-full" style="background: var(--pill-bg); color: var(--text-secondary);">適性書架</span>
+        </button>
 
-        <!-- Mode Tabs -->
-        <div class="flex items-center gap-1 p-1 rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-sm">
-          <button id="tabSwipe" onclick="switchMode('swipe')" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all">
-            👆 滑卡選書
+        <!-- Segmented Control -->
+        <div class="flex items-center p-1 rounded-full" style="background: var(--pill-bg);">
+          <button id="navExplore" onclick="switchView('explore')" class="px-3.5 py-1 rounded-full text-xs sm:text-sm font-medium transition-all">
+            探索
           </button>
-          <button id="tabGrid" onclick="switchMode('grid')" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all">
-            🖼️ 封面書牆
-          </button>
-          <button id="tabSaved" onclick="switchMode('saved')" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5">
-            ❤️ 想看書單
-            <span id="savedBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-xs font-bold" style="background: var(--primary); color: var(--primary-foreground);">0</span>
+          <button id="navSaved" onclick="switchView('saved')" class="px-3.5 py-1 rounded-full text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5">
+            <span>想看書單</span>
+            <span id="savedCountBadge" class="hidden min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-semibold inline-flex items-center justify-center" style="background: var(--blue); color: #fff;">0</span>
           </button>
         </div>
       </div>
 
-      <!-- Category Strip (always visible & horizontally scrollable) -->
-      <div id="categoryBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
-
-      <!-- Search & Filter Controls -->
-      <div id="filterBar" class="space-y-2">
+      <!-- Search + Filter Row (Explore only) -->
+      <div id="controlsWrap" class="pb-3 space-y-2.5">
         <div class="flex items-center gap-2">
+          <!-- Spotlight-style Search Pill -->
           <div class="relative flex-1 min-w-0">
-            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] text-xs">🔍</span>
-            <input id="searchInput" type="text" placeholder="找書名、出版社、分類或 ISBN..."
-              class="w-full pl-8 pr-8 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] px-1">✕</button>
+            <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-tertiary);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7.5" />
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+            </svg>
+            <input id="searchInput" type="search" placeholder="搜尋書名、出版社、分類或 ISBN"
+              class="w-full pl-10 pr-9 py-2 rounded-full text-sm focus:outline-none transition-shadow"
+              style="background: var(--pill-bg); color: var(--text);" />
+            <button id="clearSearchBtn" onclick="clearSearch()" aria-label="清除搜尋"
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full text-xs flex items-center justify-center"
+              style="background: var(--text-tertiary); color: var(--bg);">✕</button>
           </div>
-          <button id="toggleFilterBtn" onclick="toggleMobileFilters()" class="sm:hidden shrink-0 px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-bold flex items-center gap-1">
-            ⚙️ 篩選
+
+          <!-- Filter Toggle Button -->
+          <button id="filterToggleBtn" onclick="toggleFilters()"
+            class="shrink-0 h-9 px-3.5 rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5 transition-colors"
+            style="background: var(--pill-bg); color: var(--text);">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" d="M4 6h16M7 12h10M10 18h4" />
+            </svg>
+            <span>篩選</span>
+            <span id="filterDot" class="hidden w-1.5 h-1.5 rounded-full" style="background: var(--blue);"></span>
           </button>
         </div>
 
-        <div id="secondaryFilters" class="hidden sm:flex flex-wrap items-center justify-between gap-2 text-xs">
+        <!-- Category Horizontal Strip -->
+        <div id="categoryStrip" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
+
+        <!-- Expandable Secondary Filters -->
+        <div id="filterDrawer" class="hidden pt-2 pb-1 border-t space-y-2.5 text-xs" style="border-color: var(--divider);">
           <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[var(--muted-foreground)]">年級：</span>
-            <button data-grade="0" class="grade-pill px-2.5 py-1 rounded-full border transition-colors font-semibold">全部</button>
-            <button data-grade="4" class="grade-pill px-2.5 py-1 rounded-full border transition-colors font-semibold">四年級</button>
-            <button data-grade="5" class="grade-pill px-2.5 py-1 rounded-full border transition-colors font-semibold">五年級</button>
-            <button data-grade="6" class="grade-pill px-2.5 py-1 rounded-full border transition-colors font-semibold">六年級</button>
-
-            <span class="text-[var(--muted-foreground)] ml-1.5">難度：</span>
-            <button data-range="all" class="range-pill px-2.5 py-1 rounded-full border transition-colors font-semibold">400–500</button>
-            <button data-range="400-425" class="range-pill px-2.5 py-1 rounded-full border transition-colors font-semibold">400–425</button>
-            <button data-range="426-450" class="range-pill px-2.5 py-1 rounded-full border transition-colors font-semibold">426–450</button>
-            <button data-range="451-475" class="range-pill px-2.5 py-1 rounded-full border transition-colors font-semibold">451–475</button>
-            <button data-range="476-500" class="range-pill px-2.5 py-1 rounded-full border transition-colors font-semibold">476–500</button>
+            <span class="mr-1 font-medium" style="color: var(--text-secondary);">適讀年級</span>
+            <button data-grade="0" class="grade-pill px-3 py-1 rounded-full font-medium transition-colors">全部</button>
+            <button data-grade="4" class="grade-pill px-3 py-1 rounded-full font-medium transition-colors">四年級</button>
+            <button data-grade="5" class="grade-pill px-3 py-1 rounded-full font-medium transition-colors">五年級</button>
+            <button data-grade="6" class="grade-pill px-3 py-1 rounded-full font-medium transition-colors">六年級</button>
           </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="pubFilter" class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] max-w-[160px]">
-              <option value="">全部出版社</option>
-            </select>
-            <select id="sortSelect" class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)]">
-              <option value="random">🎲 隨機推薦</option>
-              <option value="sr-asc">SR 低 → 高</option>
-              <option value="sr-desc">SR 高 → 低</option>
-              <option value="year-desc">出版年 新 → 舊</option>
-            </select>
-            <span class="text-[var(--muted-foreground)]">共 <strong id="matchCount" class="text-[var(--foreground)] tabular-nums">0</strong> 本</span>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="mr-1 font-medium" style="color: var(--text-secondary);">SR 難度</span>
+              <button data-range="all" class="range-pill px-3 py-1 rounded-full font-medium transition-colors">400–500</button>
+              <button data-range="400-425" class="range-pill px-3 py-1 rounded-full font-medium transition-colors">400–425</button>
+              <button data-range="426-450" class="range-pill px-3 py-1 rounded-full font-medium transition-colors">426–450</button>
+              <button data-range="451-475" class="range-pill px-3 py-1 rounded-full font-medium transition-colors">451–475</button>
+              <button data-range="476-500" class="range-pill px-3 py-1 rounded-full font-medium transition-colors">476–500</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="sortSelect" class="px-3 py-1 rounded-full text-xs font-medium focus:outline-none" style="background: var(--pill-bg); color: var(--text);">
+                <option value="featured">推薦排序</option>
+                <option value="sr-asc">SR 由低到高</option>
+                <option value="sr-desc">SR 由高到低</option>
+                <option value="year-desc">最新出版優先</option>
+              </select>
+              <button onclick="resetFilters()" class="px-2.5 py-1 rounded-full text-xs font-medium" style="color: var(--blue);">重設</button>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-7 pb-16">
-    <!-- SWIPE MODE -->
-    <section id="swipeView" class="flex flex-col items-center">
-      <div id="swipeEmpty" class="hidden w-full max-w-md bg-[var(--card)] border border-[var(--border)] rounded-3xl p-8 text-center space-y-3">
-        <div class="text-4xl">🔎</div>
-        <h2 class="text-base font-bold">這個分類目前找不到符合條件的書</h2>
-        <p class="text-xs text-[var(--muted-foreground)]">試著切換分類、清除關鍵字，或重設篩選條件。</p>
-        <button onclick="resetFilters()" class="px-4 py-2 rounded-xl text-xs font-bold" style="background: var(--primary); color: var(--primary-foreground);">重設篩選</button>
-      </div>
-
-      <div id="swipeStage" class="w-full max-w-2xl space-y-4">
-        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] px-1">
-          <span>👈 左右滑動卡片，或點擊下方按鈕選書</span>
-          <span class="tabular-nums font-medium"><strong id="swipeIndexLabel" class="text-[var(--foreground)]">1</strong> / <span id="swipeTotalLabel">1190</span></span>
+  <!-- Main Content -->
+  <main class="pb-20">
+    <!-- EXPLORE SHELVES VIEW (Default Apple Books layout) -->
+    <section id="shelvesView" class="pt-6 sm:pt-8 space-y-9 sm:space-y-11">
+      <!-- Minimal Apple Hero -->
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest mb-1" style="color: var(--blue);">SmartReading 優選書單</p>
+          <h1 class="text-2xl sm:text-4xl font-bold tracking-tight">今天想看哪一本？</h1>
+          <p class="text-sm mt-1.5" style="color: var(--text-secondary);">左右滑動書架挑選封面，點擊即可借北市圖實體書或 HyRead 線上試閱。</p>
         </div>
-
-        <!-- Swipe Showcase Card -->
-        <div id="swipeCard" class="swipe-card relative bg-[var(--card)] border border-[var(--card-border)] rounded-3xl overflow-hidden shadow-xl cursor-grab">
-          <!-- Drag Stamps -->
-          <div id="stampLike" class="pointer-events-none opacity-0 absolute top-4 left-4 z-20 px-3 py-1 rounded-xl border-2 font-extrabold text-sm tracking-wider -rotate-12 bg-white/95 shadow" style="border-color: var(--success); color: var(--success);">
-            ❤️ 想看！
-          </div>
-          <div id="stampSkip" class="pointer-events-none opacity-0 absolute top-4 right-4 z-20 px-3 py-1 rounded-xl border-2 font-extrabold text-sm tracking-wider rotate-12 bg-white/95 shadow" style="border-color: var(--muted-foreground); color: var(--muted-foreground);">
-            下一本 →
-          </div>
-
-          <!-- Split Layout: Left Cover / Right Info -->
-          <div class="grid grid-cols-1 sm:grid-cols-12">
-            <!-- Cover Stage -->
-            <div id="swipeStageBg" class="sm:col-span-5 p-6 flex items-center justify-center relative overflow-hidden">
-              <div id="swipeCoverBox" class="book-3d w-44 sm:w-48 aspect-[3/4] overflow-hidden relative shrink-0 bg-white">
-                <!-- Rendered by JS -->
-              </div>
-            </div>
-
-            <!-- Book Details -->
-            <div class="sm:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-4">
-              <div class="space-y-3">
-                <div class="flex flex-wrap items-center gap-1.5" id="swipeBadges"></div>
-                <h2 id="swipeTitle" class="text-xl sm:text-2xl font-extrabold leading-snug text-[var(--foreground)] line-clamp-3">書名</h2>
-                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--muted-foreground)]">
-                  <span id="swipePub">出版社</span>
-                  <span>•</span>
-                  <span id="swipeYear">出版年</span>
-                  <span>•</span>
-                  <span id="swipeIsbn" class="font-mono">ISBN</span>
-                </div>
-              </div>
-
-              <div class="space-y-2.5">
-                <div class="grid grid-cols-2 gap-2.5">
-                  <a id="swipeTpmlLink" href="#" target="_blank" rel="noopener noreferrer"
-                    class="flex items-center justify-center gap-1.5 py-3 px-3 rounded-2xl border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] text-xs sm:text-sm font-bold text-[var(--foreground)] transition-colors">
-                    🏛️ 北市圖借書
-                  </a>
-                  <a id="swipeEbookLink" href="#" target="_blank" rel="noopener noreferrer"
-                    class="flex items-center justify-center gap-1.5 py-3 px-3 rounded-2xl text-xs sm:text-sm font-bold hover:opacity-90 transition-opacity shadow-sm"
-                    style="background: var(--primary); color: var(--primary-foreground);">
-                    📱 找電子書
-                  </a>
-                </div>
-                <button onclick="openCurrentDetail()" class="w-full py-2 rounded-xl text-xs font-semibold hover:underline" style="color: var(--link);">
-                  查看全部借書管道（國資圖・雲端書庫・ISBN 查詢）↗
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Big Kid-Friendly Controls -->
-        <div class="flex items-center justify-center gap-3 pt-1">
-          <button onclick="swipePrev()" title="上一本"
-            class="w-12 h-12 rounded-full bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] flex items-center justify-center text-lg shadow-sm transition-colors">
-            ⬅️
-          </button>
-          <button onclick="triggerSkip()" title="下一本"
-            class="px-5 h-12 rounded-full bg-[var(--card)] border border-[var(--border)] hover:border-[var(--foreground)] flex items-center justify-center gap-1.5 text-sm font-bold shadow-sm transition-colors">
-            ⏭️ 下一本
-          </button>
-          <button id="swipeHeartBtn" onclick="toggleSaveCurrent(true)" title="加入想看書單"
-            class="px-6 h-12 rounded-full flex items-center justify-center gap-1.5 text-sm font-extrabold shadow-sm transition-all border border-[var(--border)]"
-            style="background: var(--accent); color: var(--foreground);">
-            <span id="swipeHeartIcon">🤍</span> <span id="swipeHeartText">想看</span>
-          </button>
-          <button onclick="jumpRandom()" title="隨機抽一本"
-            class="w-12 h-12 rounded-full bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] flex items-center justify-center text-lg shadow-sm transition-colors">
-            🎲
-          </button>
-        </div>
-
-        <p class="text-center text-xs text-[var(--muted-foreground)]">
-          鍵盤也能操作：<kbd class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono">→</kbd> 換書・<kbd class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono">空白鍵</kbd> 收藏
-        </p>
-      </div>
-    </section>
-
-    <!-- COVER GRID MODE -->
-    <section id="gridView" class="hidden space-y-5">
-      <div id="gridEmpty" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-3xl p-10 text-center space-y-3">
-        <div class="text-4xl">🔎</div>
-        <h2 class="text-base font-bold">這個分類目前找不到符合條件的書</h2>
-        <button onclick="resetFilters()" class="px-4 py-2 rounded-xl text-xs font-bold" style="background: var(--primary); color: var(--primary-foreground);">重設篩選</button>
-      </div>
-
-      <div id="bookGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5"></div>
-
-      <div id="loadMoreWrap" class="flex flex-col items-center gap-2 pt-2">
-        <p class="text-xs text-[var(--muted-foreground)]">已顯示 <span id="shownCount" class="tabular-nums font-bold text-[var(--foreground)]">0</span> / <span id="gridTotalCount" class="tabular-nums">0</span> 本</p>
-        <button id="loadMoreBtn" onclick="loadMore()" class="px-6 py-2.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-bold shadow-sm transition-colors">
-          再展開 24 本好書
+        <button onclick="shuffleShelves()" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-opacity hover:opacity-80"
+          style="background: var(--pill-bg); color: var(--text);">
+          換一批推薦
         </button>
       </div>
+
+      <!-- Dynamic Horizontal Shelves -->
+      <div id="shelvesContainer" class="space-y-9 sm:space-y-11"></div>
     </section>
 
-    <!-- SAVED WISHLIST MODE -->
-    <section id="savedView" class="hidden space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm">
+    <!-- FILTERED / CATEGORY GRID VIEW -->
+    <section id="gridView" class="hidden max-w-6xl mx-auto px-5 sm:px-8 pt-6 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="goHome()" class="shrink-0 text-sm font-medium flex items-center gap-1 hover:opacity-75" style="color: var(--blue);">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            書架
+          </button>
+          <h2 id="gridHeading" class="text-xl sm:text-2xl font-bold tracking-tight truncate">全部書籍</h2>
+        </div>
+        <span class="text-xs sm:text-sm tabular-nums" style="color: var(--text-secondary);">共 <strong id="gridTotalLabel" style="color: var(--text);">0</strong> 本</span>
+      </div>
+
+      <div id="gridEmpty" class="hidden py-16 text-center space-y-3">
+        <p class="text-lg font-semibold">找不到符合的書籍</p>
+        <p class="text-sm" style="color: var(--text-secondary);">試著換個關鍵字，或重設年級與 SR 範圍。</p>
+        <button onclick="resetFilters()" class="mt-2 px-5 py-2 rounded-full text-sm font-medium" style="background: var(--blue); color: #fff;">重設篩選</button>
+      </div>
+
+      <div id="bookGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-x-4 gap-y-7 sm:gap-x-6 sm:gap-y-8"></div>
+
+      <div id="loadMoreWrap" class="flex flex-col items-center gap-2 pt-4">
+        <button id="loadMoreBtn" onclick="loadMore()" class="px-6 py-2.5 rounded-full text-sm font-medium transition-opacity hover:opacity-80"
+          style="background: var(--pill-bg); color: var(--text);">
+          顯示更多書籍
+        </button>
+        <span id="shownProgress" class="text-xs tabular-nums" style="color: var(--text-tertiary);"></span>
+      </div>
+    </section>
+
+    <!-- SAVED WISHLIST VIEW -->
+    <section id="savedView" class="hidden max-w-6xl mx-auto px-5 sm:px-8 pt-6 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-3 pb-4 border-b" style="border-color: var(--divider);">
         <div>
-          <h2 class="text-base font-extrabold">❤️ 我的想看書單（<span id="savedViewCount">0</span> 本）</h2>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">書單會自動存在瀏覽器裡，方便家長帶孩子去北市圖借書或查電子書。</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">想看書單</h2>
+          <p class="text-sm mt-1" style="color: var(--text-secondary);">收藏的書會自動保留在這台裝置，點擊封面可直接借書或試閱。</p>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="copySavedList()" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]">
-            📋 複製書單文字
+          <button onclick="copySavedList()" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-opacity hover:opacity-85"
+            style="background: var(--blue); color: #fff;">
+            複製書單
           </button>
-          <button onclick="clearAllSaved()" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--error)]">
-            🗑️ 清空
+          <button onclick="clearAllSaved()" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium"
+            style="background: var(--pill-bg); color: var(--text-secondary);">
+            清空
           </button>
         </div>
       </div>
 
-      <div id="savedEmpty" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-3xl p-10 text-center space-y-3">
-        <div class="text-4xl">✨</div>
-        <h3 class="text-base font-bold">還沒有收藏想看的書</h3>
-        <p class="text-xs text-[var(--muted-foreground)]">回到「滑卡選書」或「封面書牆」，看到喜歡的封面就點 ❤️ 加入吧！</p>
-        <button onclick="switchMode('swipe')" class="px-4 py-2 rounded-xl text-xs font-bold" style="background: var(--primary); color: var(--primary-foreground);">去滑卡選書</button>
+      <div id="savedEmpty" class="hidden py-20 text-center space-y-3">
+        <p class="text-lg font-semibold">書單目前是空的</p>
+        <p class="text-sm" style="color: var(--text-secondary);">滑動探索書架，看到喜歡的封面就點愛心收藏起來吧。</p>
+        <button onclick="switchView('explore')" class="mt-2 px-5 py-2.5 rounded-full text-sm font-medium" style="background: var(--blue); color: #fff;">
+          回到探索書架
+        </button>
       </div>
 
-      <div id="savedList" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5"></div>
+      <div id="savedGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-x-4 gap-y-7 sm:gap-x-6 sm:gap-y-8"></div>
     </section>
 
-    <!-- Footer Note -->
-    <footer class="mt-12 pt-5 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] space-y-1.5 text-center leading-relaxed">
-      <p>
-        書單來源：<a href="https://smartreading.net/v3/leveledBooks-books.aspx" target="_blank" rel="noopener noreferrer" class="underline" style="color: var(--link);">SmartReading 閱讀分級認證優選書單</a>（臺師大華語文與科技研究中心，SR 400–500 共 1,190 本）。
-      </p>
-      <p>
-        封面預覽：依 ISBN 自動載入實體書封（若少數舊書缺圖，將自動顯示對應主題的插畫書封）。主題分類依書名與出版社智慧標註，供親子選書參考。
-      </p>
+    <!-- Minimal Footer -->
+    <footer class="max-w-6xl mx-auto px-5 sm:px-8 mt-16 pt-6 border-t text-xs leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-2" style="border-color: var(--divider); color: var(--text-tertiary);">
+      <p>書目來源：臺師大 SmartReading 閱讀分級認證優選書單（SR 400–500，共 1,190 本）。</p>
+      <p>實體借閱連結臺北市立圖書館；電子試閱連結 HyRead。</p>
     </footer>
   </main>
 
-  <!-- Detail Modal -->
-  <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs" onclick="closeModalOnBackdrop(event)">
-    <div class="w-full sm:max-w-xl bg-[var(--card)] border border-[var(--border)] rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
-      <!-- Top Showcase -->
-      <div id="modalHero" class="p-5 relative shrink-0 flex gap-4 items-center border-b border-[var(--border)]">
-        <button onclick="closeModal()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-[var(--card)]/85 border border-[var(--border)] hover:opacity-80 flex items-center justify-center text-sm font-bold">✕</button>
-        <div id="modalCoverBox" class="book-3d w-24 sm:w-28 aspect-[3/4] overflow-hidden shrink-0 bg-white"></div>
-        <div class="min-w-0 pr-7 space-y-2">
-          <div id="modalBadges" class="flex flex-wrap gap-1.5"></div>
-          <h3 id="modalTitle" class="text-base sm:text-lg font-extrabold leading-snug">書名</h3>
-          <p class="text-xs text-[var(--muted-foreground)]" id="modalMeta">出版社・年份</p>
-        </div>
+  <!-- Apple-style Book Detail Sheet -->
+  <div id="detailSheet" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-6 bg-black/45 backdrop-blur-sm" onclick="closeSheetOnBackdrop(event)">
+    <div class="sheet-animate w-full sm:max-w-xl rounded-t-[28px] sm:rounded-[28px] overflow-hidden shadow-2xl max-h-[92vh] flex flex-col" style="background: var(--bg-elevated);">
+      <!-- Mobile grab bar -->
+      <div class="sm:hidden flex justify-center pt-2.5 pb-1">
+        <div class="w-9 h-1 rounded-full" style="background: var(--divider);"></div>
       </div>
 
-      <div class="p-5 overflow-y-auto space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs bg-[var(--content)] border border-[var(--border)] rounded-2xl px-4 py-3">
-          <div>
-            <span class="text-[var(--muted-foreground)]">ISBN：</span>
-            <span id="modalIsbn" class="font-mono font-bold">-</span>
+      <div class="p-6 sm:p-7 overflow-y-auto space-y-6">
+        <!-- Top: Cover + Title -->
+        <div class="flex gap-5 items-start relative">
+          <button onclick="closeSheet()" aria-label="關閉"
+            class="absolute -top-1 -right-1 w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium transition-opacity hover:opacity-75"
+            style="background: var(--pill-bg); color: var(--text-secondary);">✕</button>
+
+          <div id="sheetCover" class="book-cover w-28 sm:w-36 shrink-0"></div>
+
+          <div class="min-w-0 flex-1 pr-7 space-y-2.5 pt-0.5">
+            <div class="flex flex-wrap items-center gap-1.5" id="sheetPills"></div>
+            <h3 id="sheetTitle" class="text-lg sm:text-2xl font-bold leading-snug tracking-tight">書名</h3>
+            <p id="sheetMeta" class="text-xs sm:text-sm" style="color: var(--text-secondary);">出版社 · 年份</p>
+            <button onclick="copySheetIsbn()" class="inline-flex items-center gap-1.5 text-xs font-mono hover:underline" style="color: var(--text-tertiary);">
+              <span id="sheetIsbn">ISBN</span>
+              <span>複製</span>
+            </button>
           </div>
-          <button onclick="copyModalIsbn()" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)]">
-            複製 ISBN
+        </div>
+
+        <!-- Primary Actions: TPML Physical Borrow + HyRead Trial -->
+        <div class="space-y-2.5">
+          <a id="sheetTpml" href="#" target="_blank" rel="noopener noreferrer"
+            class="w-full py-3.5 px-5 rounded-full text-sm sm:text-base font-semibold flex items-center justify-center gap-2 transition-opacity hover:opacity-90"
+            style="background: var(--blue); color: #fff;">
+            <span>臺北市立圖書館・實體書借閱</span>
+            <span class="text-xs opacity-80">↗</span>
+          </a>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <a id="sheetHyreadTrial" href="#" target="_blank" rel="noopener noreferrer"
+              class="py-3 px-4 rounded-full text-sm font-semibold flex items-center justify-center gap-1.5 transition-opacity hover:opacity-85"
+              style="background: var(--blue-soft); color: var(--blue);">
+              <span>HyRead 線上試閱</span>
+              <span class="text-xs">↗</span>
+            </a>
+            <a id="sheetHyreadTpml" href="#" target="_blank" rel="noopener noreferrer"
+              class="py-3 px-4 rounded-full text-sm font-semibold flex items-center justify-center gap-1.5 transition-opacity hover:opacity-85"
+              style="background: var(--pill-bg); color: var(--text);">
+              <span>HyRead 北市圖免費借</span>
+              <span class="text-xs opacity-70">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Secondary Row: Wishlist + Extra links -->
+        <div class="pt-4 border-t flex flex-wrap items-center justify-between gap-3" style="border-color: var(--divider);">
+          <button id="sheetSaveBtn" onclick="toggleSaveSheet()"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors"
+            style="background: var(--pill-bg); color: var(--text);">
+            <span id="sheetSaveIcon">♡</span>
+            <span id="sheetSaveText">加入想看書單</span>
           </button>
-        </div>
 
-        <div class="space-y-2">
-          <div class="text-xs font-bold text-[var(--muted-foreground)]">選擇借書或找電子書的方式</div>
-          <a id="modalTpmlTitle" href="#" target="_blank" rel="noopener noreferrer"
-            class="flex items-center justify-between px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] text-sm font-semibold transition-colors">
-            <span>🏛️ 臺北市立圖書館｜書名查詢</span>
-            <span class="text-xs text-[var(--muted-foreground)]">↗</span>
-          </a>
-          <a id="modalTpmlIsbn" href="#" target="_blank" rel="noopener noreferrer"
-            class="flex items-center justify-between px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] text-sm font-semibold transition-colors">
-            <span>🔢 臺北市立圖書館｜ISBN 精準查詢</span>
-            <span class="text-xs text-[var(--muted-foreground)]">↗</span>
-          </a>
-          <a id="modalHyread" href="#" target="_blank" rel="noopener noreferrer"
-            class="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold hover:opacity-90 transition-opacity"
-            style="background: var(--primary); color: var(--primary-foreground);">
-            <span>📱 臺北好讀電子書（HyRead 北市圖）</span>
-            <span class="text-xs opacity-90">↗</span>
-          </a>
-          <a id="modalNlpi" href="#" target="_blank" rel="noopener noreferrer"
-            class="flex items-center justify-between px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] text-sm font-semibold transition-colors">
-            <span>🌐 國資圖電子書服務平台（免費借閱）</span>
-            <span class="text-xs text-[var(--muted-foreground)]">↗</span>
-          </a>
-          <a id="modalCloudLib" href="https://lib.ebookservice.tw/tp/" target="_blank" rel="noopener noreferrer"
-            class="flex items-center justify-between px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] text-sm font-semibold transition-colors">
-            <span>☁️ 台灣雲端書庫＠臺北市（貼上書名搜）</span>
-            <span class="text-xs text-[var(--muted-foreground)]">↗</span>
-          </a>
-          <a id="modalSanmin" href="#" target="_blank" rel="noopener noreferrer"
-            class="flex items-center justify-between px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] text-sm font-semibold transition-colors">
-            <span>📘 查看書籍簡介與封面大圖（三民網路書店）</span>
-            <span class="text-xs text-[var(--muted-foreground)]">↗</span>
-          </a>
+          <div class="flex items-center gap-4 text-xs font-medium" style="color: var(--text-secondary);">
+            <a id="sheetTpmlIsbn" href="#" target="_blank" rel="noopener noreferrer" class="hover:underline">北市圖 ISBN 查</a>
+            <a id="sheetNlpi" href="#" target="_blank" rel="noopener noreferrer" class="hover:underline">國資圖電子書</a>
+            <a id="sheetSanmin" href="#" target="_blank" rel="noopener noreferrer" class="hover:underline">書籍簡介</a>
+          </div>
         </div>
-
-        <button id="modalSaveBtn" onclick="toggleSaveModal()" class="w-full py-3 rounded-xl font-bold text-sm border border-[var(--border)] transition-colors">
-          🤍 加入想看書單
-        </button>
       </div>
     </div>
   </div>
 
-  <!-- Toast -->
-  <div id="toast" class="pointer-events-none opacity-0 fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full text-xs font-bold shadow-lg transition-opacity duration-200" style="background: var(--foreground); color: var(--background);">
+  <!-- Minimal Toast -->
+  <div id="toast" class="pointer-events-none opacity-0 fixed bottom-7 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full text-xs font-medium shadow-lg transition-opacity duration-200"
+    style="background: var(--text); color: var(--bg);">
     已複製
   </div>
 
@@ -412,16 +412,16 @@
     const GRADE_LABELS = { 4: '四年級', 5: '五年級', 6: '六年級' };
 
     const CATEGORIES = [
-      { id: 'all',     label: '全部',     emoji: '✨', grad: 'linear-gradient(135deg,#6366f1,#8b5cf6)', soft: 'rgba(99,102,241,0.12)', rx: null },
-      { id: 'science', label: '科普自然', emoji: '🔬', grad: 'linear-gradient(135deg,#0d9488,#0284c7)', soft: 'rgba(13,148,136,0.14)', rx: /科學|科普|數學|動物|昆蟲|植物|恐龍|宇宙|地球|天文|自然|物理|化學|實驗|達爾文|生態|森林|海洋|鳥|魚|貓頭鷹|鯨魚|螞蟻|蜜蜂|天氣|氣候|環境|回收|能源|機器人|科技|程式|AI|發明|醫學|身體|病毒|大腦|演化|化石|火山|地震|樹木|苔蘚|河流|蝴蝶|青蛙|企鵝|狼|象|鹿|海豚|鯊魚|貓|狗|蟲|花草|星空|火箭|太空/ },
-      { id: 'fantasy', label: '冒險奇幻', emoji: '🐉', grad: 'linear-gradient(135deg,#7c3aed,#db2777)', soft: 'rgba(124,58,237,0.14)', rx: /冒險|奇幻|魔法|巫|龍|怪獸|妖|精靈|王國|城堡|傳說|神話|英雄|海盜|寶藏|探險|穿越|時空|異世界|魔|勇闖|拯救|騎士|公主|王子|精怪|幽靈|鬼|幻想|未來|星球|外星|飛天|神獸|巨人|仙子/ },
-      { id: 'mystery', label: '推理懸疑', emoji: '🕵️', grad: 'linear-gradient(135deg,#334155,#0f766e)', soft: 'rgba(51,65,85,0.16)', rx: /偵探|推理|懸疑|破案|謎|神祕|神秘|案件|失蹤|兇手|線索|密碼|福爾摩斯|怪盜|疑案|真相|調查|犯罪|密室|疑雲/ },
-      { id: 'life',    label: '生活校園', emoji: '🏫', grad: 'linear-gradient(135deg,#ea580c,#f59e0b)', soft: 'rgba(234,88,12,0.14)', rx: /學校|小學|同學|班|老師|考試|功課|社團|朋友|友誼|友情|家人|爸爸|媽媽|爺爺|奶奶|阿公|阿嬤|哥哥|姊姊|妹妹|弟弟|家|日記|暑假|寒假|生活|日常|成長|夢想|秘密基地|棒球|籃球|足球|運動|跑步|游泳|比賽|搬家|寵物|露營|野餐|童年|校園|畢業|轉學/ },
-      { id: 'sel',     label: '情緒品格', emoji: '💛', grad: 'linear-gradient(135deg,#e11d48,#f97316)', soft: 'rgba(225,29,72,0.13)', rx: /情緒|生氣|害怕|擔心|傷心|快樂|幸福|挫折|復原|同理|善良|誠實|責任|自信|勇氣|尊重|原諒|嫉妒|孤單|霸凌|自我|關係|溝通|選擇|禮貌|合作|EQ|AQ|SEL|心理|哲學|思考|價值|生命|離別|死亡|謝謝|對不起|溫暖|希望|慢一點|擁抱|眼淚|微笑/ },
-      { id: 'history', label: '歷史文化', emoji: '🏛️', grad: 'linear-gradient(135deg,#b45309,#92400e)', soft: 'rgba(180,83,9,0.14)', rx: /歷史|台灣|臺灣|日本|中國|世界|古代|王朝|朝代|戰爭|文化|傳統|節日|古蹟|老街|礦山|時代|名人|傳記|皇帝|將軍|偉人|總統|祖先|原住民|部落|地理|地圖|旅行|國家|環遊|百年|博物館|考古|探訪|故鄉|老房子/ },
-      { id: 'art',     label: '藝術文學', emoji: '🎨', grad: 'linear-gradient(135deg,#2563eb,#06b6d4)', soft: 'rgba(37,99,235,0.13)', rx: /音樂|畫|藝術|繪|詩|歌|提琴|鋼琴|合唱|劇場|電影|攝影|設計|建築|顏色|色彩|舞|創作|作文|寫作|童話|寓言|成語|詩人|書法|美術|樂團|展覽/ },
-      { id: 'social',  label: '理財社會', emoji: '💰', grad: 'linear-gradient(135deg,#059669,#65a30d)', soft: 'rgba(5,150,105,0.14)', rx: /理財|金錢|錢|經濟|工作|職業|消防|醫生|警察|廚師|商店|開店|公司|市場|新聞|媒體|網路|手機|數位|法律|民主|公民|平等|貧窮|人權|社區|城市|環保|永續|SDG|農夫|店員|記者|建築師|工程師|工廠|食物|農業|和平/ },
-      { id: 'story',   label: '精選故事', emoji: '📖', grad: 'linear-gradient(135deg,#4f46e5,#2563eb)', soft: 'rgba(79,70,229,0.13)', rx: null }
+      { id: 'all',     label: '全部',     grad: 'linear-gradient(145deg,#3a3a3c,#636366)', rx: null },
+      { id: 'science', label: '科普自然', grad: 'linear-gradient(145deg,#0f766e,#0284c7)', rx: /科學|科普|數學|動物|昆蟲|植物|恐龍|宇宙|地球|天文|自然|物理|化學|實驗|達爾文|生態|森林|海洋|鳥|魚|貓頭鷹|鯨魚|螞蟻|蜜蜂|天氣|氣候|環境|回收|能源|機器人|科技|程式|AI|發明|醫學|身體|病毒|大腦|演化|化石|火山|地震|樹木|苔蘚|河流|蝴蝶|青蛙|企鵝|狼|象|鹿|海豚|鯊魚|貓|狗|蟲|花草|星空|火箭|太空/ },
+      { id: 'fantasy', label: '冒險奇幻', grad: 'linear-gradient(145deg,#6d28d9,#be185d)', rx: /冒險|奇幻|魔法|巫|龍|怪獸|妖|精靈|王國|城堡|傳說|神話|英雄|海盜|寶藏|探險|穿越|時空|異世界|魔|勇闖|拯救|騎士|公主|王子|精怪|幽靈|鬼|幻想|未來|星球|外星|飛天|神獸|巨人|仙子/ },
+      { id: 'mystery', label: '推理懸疑', grad: 'linear-gradient(145deg,#1e293b,#0f766e)', rx: /偵探|推理|懸疑|破案|謎|神祕|神秘|案件|失蹤|兇手|線索|密碼|福爾摩斯|怪盜|疑案|真相|調查|犯罪|密室|疑雲/ },
+      { id: 'life',    label: '生活校園', grad: 'linear-gradient(145deg,#c2410c,#d97706)', rx: /學校|小學|同學|班|老師|考試|功課|社團|朋友|友誼|友情|家人|爸爸|媽媽|爺爺|奶奶|阿公|阿嬤|哥哥|姊姊|妹妹|弟弟|家|日記|暑假|寒假|生活|日常|成長|夢想|秘密基地|棒球|籃球|足球|運動|跑步|游泳|比賽|搬家|寵物|露營|野餐|童年|校園|畢業|轉學/ },
+      { id: 'sel',     label: '情緒品格', grad: 'linear-gradient(145deg,#be123c,#ea580c)', rx: /情緒|生氣|害怕|擔心|傷心|快樂|幸福|挫折|復原|同理|善良|誠實|責任|自信|勇氣|尊重|原諒|嫉妒|孤單|霸凌|自我|關係|溝通|選擇|禮貌|合作|EQ|AQ|SEL|心理|哲學|思考|價值|生命|離別|死亡|謝謝|對不起|溫暖|希望|慢一點|擁抱|眼淚|微笑/ },
+      { id: 'history', label: '歷史文化', grad: 'linear-gradient(145deg,#92400e,#78350f)', rx: /歷史|台灣|臺灣|日本|中國|世界|古代|王朝|朝代|戰爭|文化|傳統|節日|古蹟|老街|礦山|時代|名人|傳記|皇帝|將軍|偉人|總統|祖先|原住民|部落|地理|地圖|旅行|國家|環遊|百年|博物館|考古|探訪|故鄉|老房子/ },
+      { id: 'art',     label: '藝術文學', grad: 'linear-gradient(145deg,#1d4ed8,#0891b2)', rx: /音樂|畫|藝術|繪|詩|歌|提琴|鋼琴|合唱|劇場|電影|攝影|設計|建築|顏色|色彩|舞|創作|作文|寫作|童話|寓言|成語|詩人|書法|美術|樂團|展覽/ },
+      { id: 'social',  label: '理財社會', grad: 'linear-gradient(145deg,#047857,#4d7c0f)', rx: /理財|金錢|錢|經濟|工作|職業|消防|醫生|警察|廚師|商店|開店|公司|市場|新聞|媒體|網路|手機|數位|法律|民主|公民|平等|貧窮|人權|社區|城市|環保|永續|SDG|農夫|店員|記者|建築師|工程師|工廠|食物|農業|和平/ },
+      { id: 'story',   label: '精選故事', grad: 'linear-gradient(145deg,#4338ca,#2563eb)', rx: null }
     ];
     const CAT_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
 
@@ -431,12 +431,7 @@
         if (c.rx && c.rx.test(title)) found.push(c.id);
       }
       if (!found.length) {
-        // Publisher-based helpful hint for art/picture books vs stories
-        if (/格林|米奇巴克|青林|信誼|上誼|維京|阿布拉|步步|水滴|木馬/.test(pub)) {
-          found.push('art');
-        } else {
-          found.push('story');
-        }
+        found.push(/格林|米奇巴克|青林|信誼|上誼|維京|阿布拉|步步|水滴|木馬/.test(pub) ? 'art' : 'story');
       }
       return found.slice(0, 2);
     }
@@ -454,7 +449,7 @@
         sr: r[0],
         title: r[1],
         pub: r[2] || '未標註出版社',
-        year: r[3] || '—',
+        year: r[3] || '',
         isbn: r[4] || '',
         grade: r[5],
         gradeLabel: GRADE_LABELS[r[5]] || '國小',
@@ -463,11 +458,6 @@
         coverUrl: coverUrlFromIsbn(r[4] || '')
       };
     });
-
-    // Precompute category counts
-    const CAT_COUNTS = { all: BOOKS.length };
-    CATEGORIES.forEach(c => { if (c.id !== 'all') CAT_COUNTS[c.id] = 0; });
-    BOOKS.forEach(b => b.cats.forEach(cid => { CAT_COUNTS[cid] = (CAT_COUNTS[cid] || 0) + 1; }));
 
     const STORAGE_KEY = 'sr_400_500_saved_v2';
     let savedIds = new Set();
@@ -478,163 +468,259 @@
     } catch {}
 
     let state = {
-      mode: 'swipe',
+      view: 'explore', // 'explore' | 'saved'
       cat: 'all',
       search: '',
       grade: 0,
       range: 'all',
-      pub: '',
-      sort: 'random',
-      swipeIdx: 0,
-      gridLimit: 24,
-      filtered: [],
-      randomOrder: []
+      sort: 'featured',
+      gridLimit: 30,
+      shelfSeed: Math.random(),
+      filtered: []
     };
 
-    let modalBook = null;
+    let activeSheetBook = null;
 
     function init() {
-      state.randomOrder = BOOKS.map((_, i) => i);
-      shuffleArray(state.randomOrder);
-
-      document.getElementById('totalCount').textContent = BOOKS.length.toLocaleString();
-
-      renderCategoryBar();
-
-      // Populate publisher dropdown
-      const pubCounts = {};
-      BOOKS.forEach(b => { pubCounts[b.pub] = (pubCounts[b.pub] || 0) + 1; });
-      const pubSel = document.getElementById('pubFilter');
-      Object.entries(pubCounts)
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 60)
-        .forEach(([pub, count]) => {
-          const opt = document.createElement('option');
-          opt.value = pub;
-          opt.textContent = `${pub} (${count})`;
-          pubSel.appendChild(opt);
-        });
-
       document.getElementById('searchInput').addEventListener('input', e => {
         state.search = e.target.value.trim();
         document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.search);
-        applyFilters(true);
-      });
-      document.getElementById('pubFilter').addEventListener('change', e => {
-        state.pub = e.target.value;
-        applyFilters(true);
+        state.gridLimit = 30;
+        render();
       });
       document.getElementById('sortSelect').addEventListener('change', e => {
         state.sort = e.target.value;
-        if (state.sort === 'random') shuffleArray(state.randomOrder);
-        applyFilters(true);
+        state.gridLimit = 30;
+        render();
       });
       document.querySelectorAll('.grade-pill').forEach(btn => {
         btn.addEventListener('click', () => {
           state.grade = Number(btn.dataset.grade);
-          applyFilters(true);
+          state.gridLimit = 30;
+          render();
         });
       });
       document.querySelectorAll('.range-pill').forEach(btn => {
         btn.addEventListener('click', () => {
           state.range = btn.dataset.range;
-          applyFilters(true);
+          state.gridLimit = 30;
+          render();
         });
       });
-
-      setupSwipeGestures();
-      document.addEventListener('keydown', handleKey);
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !document.getElementById('detailSheet').classList.contains('hidden')) {
+          closeSheet();
+        }
+      });
 
       updateSavedBadge();
-      applyFilters(true);
-      switchMode('swipe');
+      render();
     }
 
-    function renderCategoryBar() {
-      const bar = document.getElementById('categoryBar');
-      bar.innerHTML = CATEGORIES.map(c => {
-        const active = state.cat === c.id;
-        const count = CAT_COUNTS[c.id] || 0;
-        const style = active
-          ? `background:${c.grad};color:#fff;border-color:transparent;`
-          : `background:var(--card);color:var(--foreground);border-color:var(--border);`;
-        return `
-          <button onclick="selectCategory('${c.id}')" style="${style}"
-            class="shrink-0 px-3 py-1.5 rounded-full border text-xs font-bold flex items-center gap-1 whitespace-nowrap shadow-xs transition-transform active:scale-95">
-            <span>${c.emoji}</span>
-            <span>${c.label}</span>
-            <span class="opacity-80 tabular-nums">${count}</span>
-          </button>
-        `;
-      }).join('');
+    function isFilteredMode() {
+      return state.cat !== 'all' || state.search !== '' || state.grade !== 0 || state.range !== 'all' || state.sort !== 'featured';
     }
 
-    function selectCategory(catId) {
-      state.cat = catId;
-      renderCategoryBar();
-      applyFilters(true);
-    }
-
-    function shuffleArray(arr) {
-      for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
+    function seededShuffle(arr, salt = 0) {
+      const copy = arr.slice();
+      let s = Math.floor((state.shelfSeed + salt * 0.137) * 1e9) || 1;
+      for (let i = copy.length - 1; i > 0; i--) {
+        s = (s * 1664525 + 1013904223) >>> 0;
+        const j = s % (i + 1);
+        [copy[i], copy[j]] = [copy[j], copy[i]];
       }
+      return copy;
     }
 
-    function cleanSearchTitle(title) {
-      return title.replace(/［[^］]*版］/g, '').trim() || title;
+    function cleanTitle(t) {
+      return t.replace(/［[^］]*版］/g, '').trim() || t;
     }
-    function tpmlTitleUrl(title) {
-      return `https://book.tpml.edu.tw/search?searchField=TI&searchInput=${encodeURIComponent(cleanSearchTitle(title))}`;
+    function tpmlTitleUrl(t) {
+      return `https://book.tpml.edu.tw/search?searchField=TI&searchInput=${encodeURIComponent(cleanTitle(t))}`;
     }
-    function tpmlIsbnUrl(isbn, title) {
+    function tpmlIsbnUrl(isbn, t) {
       return isbn
         ? `https://book.tpml.edu.tw/search?searchField=ISBN&searchInput=${encodeURIComponent(isbn)}`
-        : tpmlTitleUrl(title);
+        : tpmlTitleUrl(t);
     }
-    function hyreadUrl(title) {
-      return `https://tpml.ebook.hyread.com.tw/searchList.jsp?search_field=FullText&search_input=${encodeURIComponent(cleanSearchTitle(title))}`;
+    function hyreadTrialUrl(t) {
+      return `https://ebook.hyread.com.tw/searchList.jsp?search_field=FullText&search_input=${encodeURIComponent(cleanTitle(t))}`;
     }
-    function nlpiUrl(title) {
-      return `https://ebook.nlpi.edu.tw/search?keyword=${encodeURIComponent(cleanSearchTitle(title))}`;
+    function hyreadTpmlUrl(t) {
+      return `https://tpml.ebook.hyread.com.tw/searchList.jsp?search_field=FullText&search_input=${encodeURIComponent(cleanTitle(t))}`;
     }
-    function sanminSearchUrl(isbn, title) {
-      if (isbn) return `https://www.sanmin.com.tw/search/index/?ct=ISBN&qu=${encodeURIComponent(isbn)}`;
-      return `https://www.sanmin.com.tw/search/index/?ct=N&qu=${encodeURIComponent(title)}`;
+    function nlpiUrl(t) {
+      return `https://ebook.nlpi.edu.tw/search?keyword=${encodeURIComponent(cleanTitle(t))}`;
+    }
+    function sanminUrl(isbn, t) {
+      return isbn
+        ? `https://www.sanmin.com.tw/search/index/?ct=ISBN&qu=${encodeURIComponent(isbn)}`
+        : `https://www.sanmin.com.tw/search/index/?ct=N&qu=${encodeURIComponent(t)}`;
     }
 
-    // Renders a real <img> cover with graceful storybook illustration fallback
-    function renderCoverMarkup(b, sizeClass = 'text-sm') {
-      const cat = b.mainCat;
+    function coverInnerHtml(b) {
       const fallback = `
-        <div class="cover-fallback absolute inset-0 flex flex-col justify-between p-3 text-white cover-pattern" style="background:${cat.grad};">
-          <div class="flex items-center justify-between gap-1 relative z-10">
-            <span class="px-1.5 py-0.5 rounded bg-black/25 text-xs font-extrabold tracking-wide">SR ${b.sr}</span>
-            <span class="text-base leading-none">${cat.emoji}</span>
-          </div>
-          <div class="relative z-10 my-auto py-2">
-            <div class="border-l-2 border-white/60 pl-2">
-              <div class="${sizeClass} font-extrabold leading-snug line-clamp-3 drop-shadow-sm">${escapeHtml(b.title)}</div>
-            </div>
-          </div>
-          <div class="relative z-10 flex items-center justify-between gap-1 border-t border-white/25 pt-1.5 text-xs opacity-95">
-            <span class="truncate font-semibold">${escapeHtml(b.pub)}</span>
-            <span class="shrink-0">${b.gradeLabel}</span>
-          </div>
+        <div class="absolute inset-0 p-3 flex flex-col justify-between text-white" style="background:${b.mainCat.grad};">
+          <span class="text-[11px] font-semibold opacity-80">SR ${b.sr}</span>
+          <div class="text-xs sm:text-sm font-bold leading-snug line-clamp-3">${escapeHtml(b.title)}</div>
+          <span class="text-[11px] opacity-80 truncate">${escapeHtml(b.pub)}</span>
         </div>
       `;
       if (!b.coverUrl) return fallback;
       return `
         ${fallback}
-        <img src="${b.coverUrl}" alt="${escapeHtml(b.title)} 封面" loading="lazy" referrerpolicy="no-referrer"
-          class="absolute inset-0 w-full h-full object-cover z-20 transition-opacity duration-300 opacity-0"
+        <img src="${b.coverUrl}" alt="${escapeHtml(b.title)}" loading="lazy" referrerpolicy="no-referrer"
+          class="absolute inset-0 w-full h-full object-cover z-10 transition-opacity duration-300 opacity-0"
           onload="this.style.opacity='1';"
           onerror="this.remove();" />
       `;
     }
 
-    function applyFilters(resetPos = false) {
+    function bookTileHtml(b, extraClass = '') {
+      const saved = savedIds.has(b.id);
+      const safeId = b.id.replace(/'/g, "\\'");
+      return `
+        <div class="book-tile group cursor-pointer ${extraClass}" onclick="openSheet('${safeId}')">
+          <div class="relative">
+            <div class="book-cover w-full">
+              ${coverInnerHtml(b)}
+            </div>
+            <button onclick="event.stopPropagation(); toggleSave('${safeId}')" aria-label="收藏"
+              class="absolute top-2 right-2 z-30 w-7 h-7 rounded-full flex items-center justify-center text-xs backdrop-blur-md transition-all ${saved ? 'opacity-100 scale-100' : 'opacity-0 group-hover:opacity-100 sm:opacity-0 max-sm:opacity-85'}"
+              style="background: rgba(255,255,255,0.88); color: ${saved ? '#ff3b30' : '#1d1d1f'}; box-shadow: 0 2px 8px rgba(0,0,0,0.16);">
+              ${saved ? '♥' : '♡'}
+            </button>
+          </div>
+          <div class="mt-2.5 space-y-0.5 px-0.5">
+            <h3 class="text-[13px] sm:text-sm font-medium leading-snug line-clamp-2">${escapeHtml(b.title)}</h3>
+            <p class="text-xs truncate" style="color: var(--text-secondary);">SR ${b.sr} · ${escapeHtml(b.pub)}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      // Nav segmented control
+      const isSavedView = state.view === 'saved';
+      const navExplore = document.getElementById('navExplore');
+      const navSaved = document.getElementById('navSaved');
+      navExplore.style.background = !isSavedView ? 'var(--bg-elevated)' : 'transparent';
+      navExplore.style.color = !isSavedView ? 'var(--text)' : 'var(--text-secondary)';
+      navExplore.style.boxShadow = !isSavedView ? '0 1px 3px rgba(0,0,0,0.1)' : 'none';
+      navSaved.style.background = isSavedView ? 'var(--bg-elevated)' : 'transparent';
+      navSaved.style.color = isSavedView ? 'var(--text)' : 'var(--text-secondary)';
+      navSaved.style.boxShadow = isSavedView ? '0 1px 3px rgba(0,0,0,0.1)' : 'none';
+
+      document.getElementById('controlsWrap').classList.toggle('hidden', isSavedView);
+      document.getElementById('savedView').classList.toggle('hidden', !isSavedView);
+
+      // Active filter dot
+      const hasSubFilter = state.grade !== 0 || state.range !== 'all' || state.sort !== 'featured';
+      document.getElementById('filterDot').classList.toggle('hidden', !hasSubFilter);
+
+      renderCategoryStrip();
+      updateFilterPills();
+
+      if (isSavedView) {
+        document.getElementById('shelvesView').classList.add('hidden');
+        document.getElementById('gridView').classList.add('hidden');
+        renderSaved();
+        return;
+      }
+
+      if (isFilteredMode()) {
+        document.getElementById('shelvesView').classList.add('hidden');
+        document.getElementById('gridView').classList.remove('hidden');
+        renderGrid();
+      } else {
+        document.getElementById('gridView').classList.add('hidden');
+        document.getElementById('shelvesView').classList.remove('hidden');
+        renderShelves();
+      }
+    }
+
+    function renderCategoryStrip() {
+      const el = document.getElementById('categoryStrip');
+      el.innerHTML = CATEGORIES.map(c => {
+        const active = state.cat === c.id;
+        return `
+          <button onclick="selectCategory('${c.id}')"
+            class="shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-colors"
+            style="background:${active ? 'var(--pill-active-bg)' : 'var(--pill-bg)'}; color:${active ? 'var(--pill-active-text)' : 'var(--text)'};">
+            ${c.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateFilterPills() {
+      document.querySelectorAll('.grade-pill').forEach(btn => {
+        const active = Number(btn.dataset.grade) === state.grade;
+        btn.style.background = active ? 'var(--pill-active-bg)' : 'var(--pill-bg)';
+        btn.style.color = active ? 'var(--pill-active-text)' : 'var(--text)';
+      });
+      document.querySelectorAll('.range-pill').forEach(btn => {
+        const active = btn.dataset.range === state.range;
+        btn.style.background = active ? 'var(--pill-active-bg)' : 'var(--pill-bg)';
+        btn.style.color = active ? 'var(--pill-active-text)' : 'var(--text)';
+      });
+    }
+
+    function renderShelves() {
+      const container = document.getElementById('shelvesContainer');
+      const shelfCats = CATEGORIES.filter(c => c.id !== 'all');
+
+      container.innerHTML = shelfCats.map((c, idx) => {
+        const allInCat = BOOKS.filter(b => b.cats.includes(c.id));
+        const picked = seededShuffle(allInCat, idx + 1).slice(0, 18);
+        const shelfId = `shelf_${c.id}`;
+        return `
+          <div class="space-y-2.5">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8 flex items-baseline justify-between gap-2">
+              <div class="flex items-baseline gap-2.5">
+                <h2 class="text-lg sm:text-xl font-bold tracking-tight">${c.label}</h2>
+                <span class="text-xs tabular-nums" style="color: var(--text-tertiary);">${allInCat.length} 本</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="hidden sm:flex items-center gap-1.5">
+                  <button onclick="scrollShelf('${shelfId}', -1)" aria-label="向左滑"
+                    class="w-7 h-7 rounded-full flex items-center justify-center text-sm transition-opacity hover:opacity-75"
+                    style="background: var(--pill-bg); color: var(--text);">‹</button>
+                  <button onclick="scrollShelf('${shelfId}', 1)" aria-label="向右滑"
+                    class="w-7 h-7 rounded-full flex items-center justify-center text-sm transition-opacity hover:opacity-75"
+                    style="background: var(--pill-bg); color: var(--text);">›</button>
+                </div>
+                <button onclick="selectCategory('${c.id}')" class="text-xs sm:text-sm font-medium hover:underline" style="color: var(--blue);">
+                  查看全部 ›
+                </button>
+              </div>
+            </div>
+            <div class="max-w-6xl mx-auto">
+              <div id="${shelfId}" class="shelf-scroll no-scrollbar">
+                ${picked.map(b => bookTileHtml(b, 'shelf-item')).join('')}
+                <div class="shelf-item flex flex-col items-center justify-center">
+                  <button onclick="selectCategory('${c.id}')"
+                    class="w-full aspect-[3/4] rounded-xl flex flex-col items-center justify-center gap-2 text-sm font-medium transition-opacity hover:opacity-80"
+                    style="background: var(--pill-bg); color: var(--blue);">
+                    <span class="text-2xl">›</span>
+                    <span>看全部 ${allInCat.length} 本</span>
+                  </button>
+                  <div class="h-10"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function scrollShelf(id, dir) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.scrollBy({ left: dir * Math.max(320, el.clientWidth * 0.75), behavior: 'smooth' });
+    }
+
+    function computeFiltered() {
       const q = state.search.toLowerCase();
       let list = BOOKS.filter(b => {
         if (state.cat !== 'all' && !b.cats.includes(state.cat)) return false;
@@ -643,9 +729,8 @@
           const [min, max] = state.range.split('-').map(Number);
           if (b.sr < min || b.sr > max) return false;
         }
-        if (state.pub && b.pub !== state.pub) return false;
         if (q) {
-          const catNames = b.cats.map(c => CAT_MAP[c]?.label || '').join(' ');
+          const catNames = b.cats.map(cid => CAT_MAP[cid]?.label || '').join(' ');
           const hay = `${b.title} ${b.pub} ${b.isbn} ${catNames} sr${b.sr} sr ${b.sr}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
@@ -659,395 +744,190 @@
       } else if (state.sort === 'year-desc') {
         list.sort((a, b) => (parseInt(b.year) || 0) - (parseInt(a.year) || 0) || a.sr - b.sr);
       } else {
-        const orderMap = new Map();
-        state.randomOrder.forEach((origIdx, pos) => orderMap.set(BOOKS[origIdx].id, pos));
-        list.sort((a, b) => (orderMap.get(a.id) ?? 0) - (orderMap.get(b.id) ?? 0));
+        list = seededShuffle(list, 7);
       }
-
-      state.filtered = list;
-      if (resetPos) {
-        state.swipeIdx = 0;
-        state.gridLimit = 24;
-      }
-
-      document.getElementById('matchCount').textContent = list.length.toLocaleString();
-      updatePillStyles();
-      renderSwipe();
-      if (state.mode === 'grid') renderGrid();
-      if (state.mode === 'saved') renderSaved();
-    }
-
-    function updatePillStyles() {
-      document.querySelectorAll('.grade-pill').forEach(btn => {
-        const active = Number(btn.dataset.grade) === state.grade;
-        btn.style.background = active ? 'var(--primary)' : 'var(--card)';
-        btn.style.color = active ? 'var(--primary-foreground)' : 'var(--foreground)';
-        btn.style.borderColor = active ? 'var(--primary)' : 'var(--border)';
-      });
-      document.querySelectorAll('.range-pill').forEach(btn => {
-        const active = btn.dataset.range === state.range;
-        btn.style.background = active ? 'var(--primary)' : 'var(--card)';
-        btn.style.color = active ? 'var(--primary-foreground)' : 'var(--foreground)';
-        btn.style.borderColor = active ? 'var(--primary)' : 'var(--border)';
-      });
-    }
-
-    function clearSearch() {
-      document.getElementById('searchInput').value = '';
-      state.search = '';
-      document.getElementById('clearSearchBtn').classList.add('hidden');
-      applyFilters(true);
-    }
-
-    function resetFilters() {
-      document.getElementById('searchInput').value = '';
-      document.getElementById('pubFilter').value = '';
-      document.getElementById('clearSearchBtn').classList.add('hidden');
-      state.cat = 'all';
-      state.search = '';
-      state.grade = 0;
-      state.range = 'all';
-      state.pub = '';
-      renderCategoryBar();
-      applyFilters(true);
-    }
-
-    function toggleMobileFilters() {
-      document.getElementById('secondaryFilters').classList.toggle('hidden');
-    }
-
-    function switchMode(mode) {
-      state.mode = mode;
-      const views = { swipe: 'swipeView', grid: 'gridView', saved: 'savedView' };
-      const tabs = { swipe: 'tabSwipe', grid: 'tabGrid', saved: 'tabSaved' };
-      Object.entries(views).forEach(([k, id]) => {
-        document.getElementById(id).classList.toggle('hidden', k !== mode);
-      });
-      Object.entries(tabs).forEach(([k, id]) => {
-        const el = document.getElementById(id);
-        const active = k === mode;
-        el.style.background = active ? 'var(--primary)' : 'transparent';
-        el.style.color = active ? 'var(--primary-foreground)' : 'var(--muted-foreground)';
-      });
-      document.getElementById('filterBar').classList.toggle('hidden', mode === 'saved');
-      document.getElementById('categoryBar').classList.toggle('hidden', mode === 'saved');
-
-      if (mode === 'swipe') renderSwipe();
-      if (mode === 'grid') renderGrid();
-      if (mode === 'saved') renderSaved();
-    }
-
-    function badgesHtml(b) {
-      const catBadges = b.cats.map(cid => {
-        const c = CAT_MAP[cid];
-        return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold text-white" style="background:${c.grad};">${c.emoji} ${c.label}</span>`;
-      }).join('');
-      return `
-        <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">SR ${b.sr}</span>
-        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)]">${b.gradeLabel}</span>
-        ${catBadges}
-      `;
-    }
-
-    function renderSwipe() {
-      const list = state.filtered;
-      document.getElementById('swipeEmpty').classList.toggle('hidden', list.length > 0);
-      document.getElementById('swipeStage').classList.toggle('hidden', list.length === 0);
-      if (!list.length) return;
-
-      if (state.swipeIdx >= list.length) state.swipeIdx = 0;
-      if (state.swipeIdx < 0) state.swipeIdx = list.length - 1;
-      const b = list[state.swipeIdx];
-
-      document.getElementById('swipeIndexLabel').textContent = (state.swipeIdx + 1).toLocaleString();
-      document.getElementById('swipeTotalLabel').textContent = list.length.toLocaleString();
-      document.getElementById('swipeStageBg').style.background = b.mainCat.soft;
-      document.getElementById('swipeCoverBox').innerHTML = renderCoverMarkup(b, 'text-base');
-      document.getElementById('swipeBadges').innerHTML = badgesHtml(b);
-      document.getElementById('swipeTitle').textContent = b.title;
-      document.getElementById('swipePub').textContent = b.pub;
-      document.getElementById('swipeYear').textContent = b.year !== '—' ? `${b.year} 年` : '年份未標註';
-      document.getElementById('swipeIsbn').textContent = b.isbn ? `ISBN ${b.isbn}` : '';
-      document.getElementById('swipeTpmlLink').href = tpmlTitleUrl(b.title);
-      document.getElementById('swipeEbookLink').href = hyreadUrl(b.title);
-
-      const isSaved = savedIds.has(b.id);
-      document.getElementById('swipeHeartIcon').textContent = isSaved ? '❤️' : '🤍';
-      document.getElementById('swipeHeartText').textContent = isSaved ? '已收藏' : '想看';
-
-      const card = document.getElementById('swipeCard');
-      card.style.transform = 'translateX(0) rotate(0deg)';
-      card.style.opacity = '1';
-      document.getElementById('stampLike').style.opacity = '0';
-      document.getElementById('stampSkip').style.opacity = '0';
-    }
-
-    function animateSwipe(dir, callback) {
-      const card = document.getElementById('swipeCard');
-      card.style.transform = `translateX(${dir * 320}px) rotate(${dir * 10}deg)`;
-      card.style.opacity = '0';
-      setTimeout(() => { callback(); renderSwipe(); }, 180);
-    }
-
-    function triggerSkip() {
-      if (!state.filtered.length) return;
-      animateSwipe(-1, () => { state.swipeIdx = (state.swipeIdx + 1) % state.filtered.length; });
-    }
-    function swipePrev() {
-      if (!state.filtered.length) return;
-      state.swipeIdx = (state.swipeIdx - 1 + state.filtered.length) % state.filtered.length;
-      renderSwipe();
-    }
-    function jumpRandom() {
-      if (state.filtered.length <= 1) return;
-      let next = Math.floor(Math.random() * state.filtered.length);
-      if (next === state.swipeIdx) next = (next + 1) % state.filtered.length;
-      state.swipeIdx = next;
-      renderSwipe();
-    }
-
-    function toggleSaveCurrent(advance = false) {
-      if (!state.filtered.length) return;
-      const b = state.filtered[state.swipeIdx];
-      if (savedIds.has(b.id)) {
-        savedIds.delete(b.id);
-        persistSaved();
-        renderSwipe();
-        showToast('已從想看書單移除');
-      } else {
-        savedIds.add(b.id);
-        persistSaved();
-        showToast('❤️ 已加入想看書單');
-        if (advance) {
-          animateSwipe(1, () => { state.swipeIdx = (state.swipeIdx + 1) % state.filtered.length; });
-        } else {
-          renderSwipe();
-        }
-      }
-    }
-
-    function toggleSaveById(id) {
-      if (savedIds.has(id)) {
-        savedIds.delete(id);
-        showToast('已移除');
-      } else {
-        savedIds.add(id);
-        showToast('❤️ 已加入想看書單');
-      }
-      persistSaved();
-      if (state.mode === 'grid') renderGrid();
-      if (state.mode === 'saved') renderSaved();
-      if (state.mode === 'swipe') renderSwipe();
-    }
-
-    function persistSaved() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...savedIds])); } catch {}
-      updateSavedBadge();
-    }
-    function updateSavedBadge() {
-      document.getElementById('savedBadge').textContent = savedIds.size;
-      document.getElementById('savedViewCount').textContent = savedIds.size;
-    }
-
-    function setupSwipeGestures() {
-      const card = document.getElementById('swipeCard');
-      let startX = 0, startY = 0, dx = 0, dragging = false;
-      const onStart = (x, y) => { dragging = true; startX = x; startY = y; dx = 0; card.classList.add('dragging'); };
-      const onMove = (x, y) => {
-        if (!dragging) return;
-        dx = x - startX;
-        const dy = y - startY;
-        if (Math.abs(dy) > Math.abs(dx) * 1.4 && Math.abs(dx) < 20) return;
-        card.style.transform = `translateX(${dx}px) rotate(${dx * 0.035}deg)`;
-        const ratio = Math.min(1, Math.abs(dx) / 90);
-        document.getElementById('stampLike').style.opacity = dx > 25 ? String(ratio) : '0';
-        document.getElementById('stampSkip').style.opacity = dx < -25 ? String(ratio) : '0';
-      };
-      const onEnd = () => {
-        if (!dragging) return;
-        dragging = false;
-        card.classList.remove('dragging');
-        if (dx > 95) {
-          if (state.filtered.length) {
-            const b = state.filtered[state.swipeIdx];
-            if (!savedIds.has(b.id)) {
-              savedIds.add(b.id);
-              persistSaved();
-              showToast('❤️ 已加入想看書單');
-            }
-            animateSwipe(1, () => { state.swipeIdx = (state.swipeIdx + 1) % state.filtered.length; });
-          }
-        } else if (dx < -95) {
-          triggerSkip();
-        } else {
-          card.style.transform = 'translateX(0) rotate(0deg)';
-          document.getElementById('stampLike').style.opacity = '0';
-          document.getElementById('stampSkip').style.opacity = '0';
-        }
-      };
-
-      card.addEventListener('touchstart', e => onStart(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
-      card.addEventListener('touchmove', e => onMove(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
-      card.addEventListener('touchend', onEnd);
-      card.addEventListener('mousedown', e => {
-        if (e.target.closest('a, button')) return;
-        onStart(e.clientX, e.clientY);
-      });
-      window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
-      window.addEventListener('mouseup', onEnd);
-    }
-
-    function handleKey(e) {
-      if (state.mode !== 'swipe') return;
-      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
-      if (!document.getElementById('detailModal').classList.contains('hidden')) {
-        if (e.key === 'Escape') closeModal();
-        return;
-      }
-      if (e.key === 'ArrowRight') triggerSkip();
-      else if (e.key === 'ArrowLeft') swipePrev();
-      else if (e.key === ' ') { e.preventDefault(); toggleSaveCurrent(false); }
-    }
-
-    function bookCardHtml(b) {
-      const saved = savedIds.has(b.id);
-      const safeId = b.id.replace(/'/g, "\\'");
-      const cat = b.mainCat;
-      return `
-        <article class="group bg-[var(--card)] border border-[var(--card-border)] rounded-2xl overflow-hidden flex flex-col hover:border-[var(--primary)] hover:-translate-y-0.5 transition-all duration-200 shadow-xs hover:shadow-md">
-          <!-- Cover Area -->
-          <div class="relative p-3 sm:p-4 flex items-center justify-center" style="background:${cat.soft};">
-            <button onclick="openDetail('${safeId}')" class="book-3d w-full max-w-[156px] aspect-[3/4] overflow-hidden relative bg-white focus:outline-none">
-              ${renderCoverMarkup(b, 'text-xs sm:text-sm')}
-            </button>
-            <span class="absolute top-2 left-2 z-30 px-2 py-0.5 rounded-full text-xs font-extrabold shadow-xs" style="background:var(--card);color:var(--foreground);border:1px solid var(--border);">
-              SR ${b.sr}
-            </span>
-            <button onclick="toggleSaveById('${safeId}')" title="收藏"
-              class="absolute top-2 right-2 z-30 w-8 h-8 rounded-full flex items-center justify-center text-sm shadow-xs transition-transform active:scale-90"
-              style="background:var(--card);border:1px solid var(--border);">
-              ${saved ? '❤️' : '🤍'}
-            </button>
-          </div>
-
-          <!-- Info -->
-          <div class="p-3 flex flex-col gap-2.5 flex-1 justify-between">
-            <div class="space-y-1.5">
-              <div class="flex items-center gap-1 flex-wrap">
-                <span class="px-1.5 py-0.5 rounded-md text-xs font-bold text-white" style="background:${cat.grad};">${cat.emoji} ${cat.label}</span>
-                <span class="text-xs text-[var(--muted-foreground)]">${b.gradeLabel}</span>
-              </div>
-              <button onclick="openDetail('${safeId}')" class="text-left w-full">
-                <h3 class="text-xs sm:text-sm font-extrabold leading-snug line-clamp-2 group-hover:underline">${escapeHtml(b.title)}</h3>
-              </button>
-              <p class="text-xs text-[var(--muted-foreground)] truncate">${escapeHtml(b.pub)}・${escapeHtml(b.year)}</p>
-            </div>
-
-            <div class="grid grid-cols-2 gap-1.5 pt-1">
-              <a href="${tpmlTitleUrl(b.title)}" target="_blank" rel="noopener noreferrer"
-                class="flex items-center justify-center py-1.5 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)]">
-                🏛️ 北市圖
-              </a>
-              <a href="${hyreadUrl(b.title)}" target="_blank" rel="noopener noreferrer"
-                class="flex items-center justify-center py-1.5 rounded-xl text-xs font-bold hover:opacity-90"
-                style="background: var(--primary); color: var(--primary-foreground);">
-                📱 電子書
-              </a>
-            </div>
-          </div>
-        </article>
-      `;
+      return list;
     }
 
     function renderGrid() {
-      const list = state.filtered;
+      const list = computeFiltered();
+      state.filtered = list;
+
+      const headingParts = [];
+      if (state.cat !== 'all') headingParts.push(CAT_MAP[state.cat].label);
+      if (state.grade) headingParts.push(GRADE_LABELS[state.grade]);
+      if (state.range !== 'all') headingParts.push(`SR ${state.range}`);
+      if (state.search) headingParts.push(`「${state.search}」`);
+      document.getElementById('gridHeading').textContent = headingParts.length ? headingParts.join(' · ') : '全部書籍';
+      document.getElementById('gridTotalLabel').textContent = list.length.toLocaleString();
+
       document.getElementById('gridEmpty').classList.toggle('hidden', list.length > 0);
       document.getElementById('bookGrid').classList.toggle('hidden', list.length === 0);
       document.getElementById('loadMoreWrap').classList.toggle('hidden', list.length === 0);
 
       const slice = list.slice(0, state.gridLimit);
-      document.getElementById('bookGrid').innerHTML = slice.map(bookCardHtml).join('');
-      document.getElementById('shownCount').textContent = slice.length.toLocaleString();
-      document.getElementById('gridTotalCount').textContent = list.length.toLocaleString();
+      document.getElementById('bookGrid').innerHTML = slice.map(b => bookTileHtml(b)).join('');
       document.getElementById('loadMoreBtn').classList.toggle('hidden', slice.length >= list.length);
+      document.getElementById('shownProgress').textContent = `已顯示 ${slice.length.toLocaleString()} / ${list.length.toLocaleString()} 本`;
     }
 
     function loadMore() {
-      state.gridLimit += 24;
+      state.gridLimit += 30;
       renderGrid();
     }
 
     function renderSaved() {
       const list = BOOKS.filter(b => savedIds.has(b.id));
       document.getElementById('savedEmpty').classList.toggle('hidden', list.length > 0);
-      document.getElementById('savedList').innerHTML = list.map(bookCardHtml).join('');
+      document.getElementById('savedGrid').innerHTML = list.map(b => bookTileHtml(b)).join('');
     }
 
-    function openCurrentDetail() {
-      if (!state.filtered.length) return;
-      openDetail(state.filtered[state.swipeIdx].id);
+    function selectCategory(catId) {
+      state.cat = catId;
+      state.gridLimit = 30;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
     }
 
-    function openDetail(id) {
+    function switchView(v) {
+      state.view = v;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    }
+
+    function goHome() {
+      state.view = 'explore';
+      state.cat = 'all';
+      state.search = '';
+      state.grade = 0;
+      state.range = 'all';
+      state.sort = 'featured';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('sortSelect').value = 'featured';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      state.search = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      render();
+    }
+
+    function resetFilters() {
+      goHome();
+    }
+
+    function toggleFilters() {
+      document.getElementById('filterDrawer').classList.toggle('hidden');
+    }
+
+    function shuffleShelves() {
+      state.shelfSeed = Math.random();
+      renderShelves();
+      showToast('已換一批推薦書單');
+    }
+
+    function openSheet(id) {
       const b = BOOKS.find(x => x.id === id);
       if (!b) return;
-      modalBook = b;
-      document.getElementById('modalHero').style.background = b.mainCat.soft;
-      document.getElementById('modalCoverBox').innerHTML = renderCoverMarkup(b, 'text-xs');
-      document.getElementById('modalBadges').innerHTML = badgesHtml(b);
-      document.getElementById('modalTitle').textContent = b.title;
-      document.getElementById('modalMeta').textContent = `${b.pub}・${b.year !== '—' ? b.year + ' 年出版' : '年份未標註'}`;
-      document.getElementById('modalIsbn').textContent = b.isbn || '無';
-      document.getElementById('modalTpmlTitle').href = tpmlTitleUrl(b.title);
-      document.getElementById('modalTpmlIsbn').href = tpmlIsbnUrl(b.isbn, b.title);
-      document.getElementById('modalHyread').href = hyreadUrl(b.title);
-      document.getElementById('modalNlpi').href = nlpiUrl(b.title);
-      document.getElementById('modalSanmin').href = sanminSearchUrl(b.isbn, b.title);
-      updateModalSaveBtn();
-      document.getElementById('detailModal').classList.remove('hidden');
+      activeSheetBook = b;
+
+      document.getElementById('sheetCover').innerHTML = coverInnerHtml(b);
+      document.getElementById('sheetTitle').textContent = b.title;
+      document.getElementById('sheetMeta').textContent = `${b.pub}${b.year ? ' · ' + b.year + ' 年' : ''}`;
+      document.getElementById('sheetIsbn').textContent = b.isbn ? `ISBN ${b.isbn}` : '無 ISBN';
+
+      const catPills = b.cats.map(cid => {
+        const c = CAT_MAP[cid];
+        return `<span class="px-2.5 py-0.5 rounded-full text-xs font-medium" style="background: var(--pill-bg); color: var(--text-secondary);">${c.label}</span>`;
+      }).join('');
+      document.getElementById('sheetPills').innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold" style="background: var(--blue-soft); color: var(--blue);">SR ${b.sr}</span>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-medium" style="background: var(--pill-bg); color: var(--text-secondary);">${b.gradeLabel}</span>
+        ${catPills}
+      `;
+
+      document.getElementById('sheetTpml').href = tpmlTitleUrl(b.title);
+      document.getElementById('sheetTpmlIsbn').href = tpmlIsbnUrl(b.isbn, b.title);
+      document.getElementById('sheetHyreadTrial').href = hyreadTrialUrl(b.title);
+      document.getElementById('sheetHyreadTpml').href = hyreadTpmlUrl(b.title);
+      document.getElementById('sheetNlpi').href = nlpiUrl(b.title);
+      document.getElementById('sheetSanmin').href = sanminUrl(b.isbn, b.title);
+
+      updateSheetSaveBtn();
+      document.getElementById('detailSheet').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
     }
 
-    function updateModalSaveBtn() {
-      if (!modalBook) return;
-      const saved = savedIds.has(modalBook.id);
-      const btn = document.getElementById('modalSaveBtn');
-      btn.textContent = saved ? '❤️ 已在想看書單（點擊移除）' : '🤍 加入想看書單';
-      btn.style.background = saved ? 'var(--accent)' : 'var(--content)';
+    function updateSheetSaveBtn() {
+      if (!activeSheetBook) return;
+      const saved = savedIds.has(activeSheetBook.id);
+      document.getElementById('sheetSaveIcon').textContent = saved ? '♥' : '♡';
+      document.getElementById('sheetSaveIcon').style.color = saved ? 'var(--red)' : 'inherit';
+      document.getElementById('sheetSaveText').textContent = saved ? '已在想看書單' : '加入想看書單';
     }
 
-    function toggleSaveModal() {
-      if (!modalBook) return;
-      toggleSaveById(modalBook.id);
-      updateModalSaveBtn();
+    function closeSheet() {
+      document.getElementById('detailSheet').classList.add('hidden');
+      document.body.style.overflow = '';
+      activeSheetBook = null;
+    }
+    function closeSheetOnBackdrop(e) {
+      if (e.target.id === 'detailSheet') closeSheet();
     }
 
-    function closeModal() {
-      document.getElementById('detailModal').classList.add('hidden');
-      modalBook = null;
-    }
-    function closeModalOnBackdrop(e) {
-      if (e.target.id === 'detailModal') closeModal();
+    function toggleSave(id) {
+      if (savedIds.has(id)) {
+        savedIds.delete(id);
+        showToast('已從想看書單移除');
+      } else {
+        savedIds.add(id);
+        showToast('已加入想看書單');
+      }
+      persistSaved();
+      render();
+      if (activeSheetBook && activeSheetBook.id === id) updateSheetSaveBtn();
     }
 
-    function copyModalIsbn() {
-      if (!modalBook || !modalBook.isbn) return showToast('這本書沒有 ISBN');
-      copyText(modalBook.isbn, '已複製 ISBN');
+    function toggleSaveSheet() {
+      if (!activeSheetBook) return;
+      toggleSave(activeSheetBook.id);
+    }
+
+    function persistSaved() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...savedIds])); } catch {}
+      updateSavedBadge();
+    }
+
+    function updateSavedBadge() {
+      const n = savedIds.size;
+      const badge = document.getElementById('savedCountBadge');
+      badge.textContent = n;
+      badge.classList.toggle('hidden', n === 0);
+    }
+
+    function copySheetIsbn() {
+      if (!activeSheetBook || !activeSheetBook.isbn) return;
+      copyText(activeSheetBook.isbn, '已複製 ISBN');
     }
 
     function copySavedList() {
       const list = BOOKS.filter(b => savedIds.has(b.id));
       if (!list.length) return showToast('目前沒有收藏書籍');
       const text = list.map((b, i) => `${i + 1}. [SR ${b.sr}｜${b.mainCat.label}] ${b.title}（${b.pub}）${b.isbn ? ' ISBN:' + b.isbn : ''}`).join('\n');
-      copyText(`📚 SR 400–500 想看書單（共 ${list.length} 本）\n${text}`, '已複製整份書單！');
+      copyText(`SR 400–500 想看書單（共 ${list.length} 本）\n${text}`, '已複製整份書單');
     }
 
     function clearAllSaved() {
       if (!savedIds.size) return;
-      if (!confirm('確定要清空所有已收藏的想看書單嗎？')) return;
+      if (!confirm('確定要清空想看書單嗎？')) return;
       savedIds.clear();
       persistSaved();
-      renderSaved();
-      showToast('已清空想看書單');
+      render();
+      showToast('已清空書單');
     }
 
     function copyText(txt, msg) {
